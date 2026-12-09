@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="description" content="Money X Printer: tu estudio para crear videos con guion, voz y subtítulos." />
+  <title>Money X Printer · Estudio de video</title>
+  <link rel="icon" type="image/png" href="assets/axolotl.png" />
+  <link rel="stylesheet" href="styles.css?v=money-x-printer-v1" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Money X Printer, inicio">
+        <img src="assets/axolotl.png" width="56" height="56" alt="" />
+        <span>Money <b>X</b> Printer</span>
+      </a>
+      <div class="topbar-links">
+        <span class="studio-badge"><span></span> Estudio creativo</span>
+        <a class="repo-link" href="https://github.com/sergioxdev1/moneyxprinter-v1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark">✳</span> DE LA IDEA A LA PANTALLA</p>
+          <h1 id="heroTitle">Haz que tu próxima<br />idea <span>se vea.</span></h1>
+          <p class="hero-description">Dale forma a lo que tienes en mente. Crea videos con guion, voz y subtítulos desde un solo lugar.</p>
+          <div class="feature-tags"><span>Guion</span><span>Voz</span><span>Montaje</span><span>Tu estilo</span></div>
+        </div>
+        <div class="mascot-stage">
+          <div class="mascot-halo" aria-hidden="true"></div>
+          <img class="mascot" src="assets/axolotl.png" width="340" height="340" alt="Axolote rosa con lentes oscuros, un diente de oro y una faja de billetes rosados" fetchpriority="high" />
+        </div>
+      </section>
+
+      <div class="studio-layout">
+        <section class="card generator-card" aria-labelledby="generatorTitle">
+          <div class="section-kicker"><span class="step-chip">01</span> TU PRÓXIMO VIDEO</div>
+          <h2 id="generatorTitle">Todo empieza con una idea.</h2>
+          <div class="form-group subject-group">
+            <label for="videoSubject" class="label">Tema del video</label>
+            <textarea id="videoSubject" name="videoSubject" class="form-textarea subject-input" rows="3" placeholder="Ej. La nueva IA que está cambiando cómo trabajamos..."></textarea>
+            <p class="field-hint">Enter para generar · Shift + Enter para una nueva línea</p>
+          </div>
+
+          <button type="button" id="advancedOptionsToggle" class="advanced-toggle" aria-expanded="false" aria-controls="advancedOptions">
+            <span class="settings-mark" aria-hidden="true">✦</span><span>Personalizar video</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="advancedOptions" class="advanced-panel">
+            <div class="advanced-content">
+              <div class="form-grid">
+                <div class="form-group"><label for="aiModel" class="label">Modelo de Ollama</label><select id="aiModel" name="aiModel" class="form-select"><option value="">Cargando modelos...</option></select></div>
+                <div class="form-group"><label for="voice" class="label">Voz</label><select id="voice" name="voice" class="form-select">
+                    <optgroup label="Character">
+                      <option value="en_us_ghostface">Ghost Face</option>
+                      <option value="en_us_chewbacca">Chewbacca</option>
+                      <option value="en_us_c3po">C3PO</option>
+                      <option value="en_us_stitch">Stitch</option>
+                      <option value="en_us_stormtrooper">Stormtrooper</option>
+                      <option value="en_us_rocket">Rocket</option>
+                    </optgroup>
+                    <optgroup label="English (AU)">
+                      <option value="en_au_001">Female</option>
+                      <option value="en_au_002">Male</option>
+                    </optgroup>
+                    <optgroup label="English (UK)">
+                      <option value="en_uk_001">Male 1</option>
+                      <option value="en_uk_003">Male 2</option>
+                    </optgroup>
+                    <optgroup label="English (US)">
+                      <option value="en_us_001">Female 1</option>
+                      <option value="en_us_002">Female 2</option>
+                      <option value="en_us_006">Male 1</option>
+                      <option value="en_us_007">Male 2</option>
+                      <option value="en_us_009">Male 3</option>
+                      <option value="en_us_010">Male 4</option>
+                    </optgroup>
+                    <optgroup label="French">
+                      <option value="fr_001">Male 1</option>
+                      <option value="fr_002">Male 2</option>
+                    </optgroup>
+                    <optgroup label="German">
+                      <option value="de_001">Female</option>
+                      <option value="de_002">Male</option>
+                    </optgroup>
+                    <optgroup label="Spanish">
+                      <option value="es_002">Male</option>
+                      <option value="es_mx_002" selected>Mexican Male</option>
+                    </optgroup>
+                    <optgroup label="Portuguese (BR)">
+                      <option value="br_001">Female 1</option>
+                      <option value="br_003">Female 2</option>
+                      <option value="br_004">Female 3</option>
+                      <option value="br_005">Male</option>
+                    </optgroup>
+                    <optgroup label="Indonesian">
+                      <option value="id_001">Female</option>
+                    </optgroup>
+                    <optgroup label="Japanese">
+                      <option value="jp_001">Female 1</option>
+                      <option value="jp_003">Female 2</option>
+                      <option value="jp_005">Female 3</option>
+                      <option value="jp_006">Male</option>
+                    </optgroup>
+                    <optgroup label="Korean">
+                      <option value="kr_002">Male 1</option>
+                      <option value="kr_003">Female</option>
+                      <option value="kr_004">Male 2</option>
+                    </optgroup>
+                    <optgroup label="Singing">
+                      <option value="en_female_f08_salut_damour">Alto</option>
+                      <option value="en_male_m03_lobby">Tenor</option>
+                      <option value="en_female_f08_warmy_breeze">
+                        Warmy Breeze
+                      </option>
+                      <option value="en_male_m03_sunshine_soon">
+                        Sunshine Soon
+                      </option>
+                    </optgroup>
+                    <optgroup label="Effects">
+                      <option value="en_male_narration">Narrator</option>
+                      <option value="en_male_funny">Wacky</option>
+                      <option value="en_female_emotional">Peaceful</option>
+                    </optgroup>
+                  </select></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label for="subtitlesPosition" class="label">Posición de subtítulos</label>
+                  <select id="subtitlesPosition" name="subtitlesPosition" class="form-select">
+                    <option value="center,bottom">Centro · Abajo</option><option value="center,top">Centro · Arriba</option><option value="center,center">Centro</option><option value="left,center">Izquierda · Centro</option><option value="left,bottom">Izquierda · Abajo</option><option value="right,center">Derecha · Centro</option><option value="right,bottom">Derecha · Abajo</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="subtitlesColor" class="label">Color de subtítulos</label><div class="color-field"><span class="color-dot" id="colorDot" aria-hidden="true"></span><select id="subtitlesColor" name="subtitlesColor" class="form-select"><option value="#F4FF39">Amarillo Pixcomp</option><option value="#7DFF91">Verde Pixcomp</option><option value="#FF3DAA">Fucsia Pixcomp</option><option value="#A675FF">Púrpura Pixcomp</option><option value="#FFFFFF">Blanco</option><option value="#090B10">Negro</option></select></div></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label for="threads" class="label">Hilos de procesamiento</label><input type="number" id="threads" name="threads" class="form-input" value="2" min="1" max="100" /></div>
+                <div class="form-group"><label for="paragraphNumber" class="label">Párrafos del guion</label><input type="number" id="paragraphNumber" name="paragraphNumber" class="form-input" value="1" min="1" max="100" /></div>
+              </div>
+              <div class="form-group"><label for="reviewedScript" class="label">Guion revisado <span class="label-hint">— opcional</span></label><textarea id="reviewedScript" class="form-textarea" rows="4" placeholder="Pega un guion verificado para narrarlo tal cual."></textarea><p class="field-hint">Si lo dejas vacío, la IA escribirá el guion a partir del tema.</p></div>
+              <div class="form-group"><label for="customPrompt" class="label">Instrucciones para la IA <span class="label-hint">— opcional</span></label><textarea id="customPrompt" name="customPrompt" class="form-textarea" rows="3" placeholder="Define el tono, el enfoque y los detalles que quieres incluir..."></textarea></div>
+              <div class="form-group"><label for="songFiles" class="label">Carpeta de música <span class="label-hint">— archivos MP3</span></label><input type="file" id="songFiles" name="songFiles" class="form-input" accept=".mp3" webkitdirectory /></div>
+              <div class="toggles-row">
+                <label class="toggle"><input type="checkbox" id="useMusicToggle" name="useMusicToggle" /><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Usar música</span></label>
+                <label class="toggle"><input type="checkbox" id="youtubeUploadToggle" name="youtubeUploadToggle" /><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Subir a YouTube</span></label>
+                <label class="toggle"><input type="checkbox" id="reuseChoicesToggle" name="reuseChoicesToggle" /><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Recordar ajustes</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-area" id="statusArea" role="status" aria-live="polite">
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <p class="status-text">Generando tu video…</p>
+            <div class="log-viewer" id="logViewer"><div class="log-viewer-header"><span>PROGRESO</span><button type="button" class="log-viewer-clear" id="logClearBtn" aria-label="Limpiar registro">×</button></div><div class="log-viewer-body" id="logViewerBody" role="log" aria-label="Registro de generación"></div></div>
+          </div>
+          <div class="actions"><button type="button" id="generateButton" class="btn btn-generate"><span>Generar video</span><span aria-hidden="true">↗</span></button><button type="button" id="cancelButton" class="btn btn-cancel hidden">Cancelar generación</button></div>
+        </section>
+
+        <aside class="side-panel" aria-label="Cómo funciona">
+          <div class="section-kicker"><span class="mini-line"></span> DEL TEMA AL VIDEO</div>
+          <h2>Tú pones la idea.<br />El estudio la arma.</h2>
+          <ol class="workflow-list">
+            <li><span class="workflow-number">1</span><div><h3>Encuentra tu enfoque</h3><p>Escribe el tema o añade un guion que ya hayas revisado.</p></div></li>
+            <li><span class="workflow-number">2</span><div><h3>Dale una voz</h3><p>Elige la narración y personaliza cómo se cuenta.</p></div></li>
+            <li><span class="workflow-number">3</span><div><h3>Hazlo tuyo</h3><p>Combina clips, música y subtítulos con tu estilo.</p></div></li>
+          </ol>
+          <div class="palette-card"><div class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>Oscuro por fuera.<br /><strong>Pixcomp por dentro.</strong></p></div>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer"><p>Money X Printer <span>·</span> Creado para hacer ideas visibles.</p><p>Basado en <a href="https://github.com/FujiwaraChoki/MoneyPrinter" target="_blank" rel="noopener noreferrer">MoneyPrinter de FujiwaraChoki</a>.</p></footer>
+  </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="app.js?v=money-x-printer-v1"></script>
+</body>
+</html>
