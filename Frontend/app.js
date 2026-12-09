@@ -340,6 +340,9 @@ async function generateVideo() {
     subtitlesPosition: document.getElementById("subtitlesPosition").value,
     customPrompt: customPrompt.value,
     scriptText: reviewedScript.value.trim(),
+    visualMode: document.getElementById("visualMode").value,
+    sceneCount: Number(document.getElementById("sceneCount").value),
+    captionStyle: document.getElementById("captionStyle").value,
     color: subtitlesColor.value,
   };
 
@@ -392,6 +395,9 @@ const toggleIds = [
   "reuseChoicesToggle",
 ];
 const fieldIds = [
+  "visualMode",
+  "sceneCount",
+  "captionStyle",
   "voice",
   "paragraphNumber",
   "videoSubject",

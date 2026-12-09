@@ -15,6 +15,7 @@ from uuid import uuid4
 
 from gpt import generate_metadata, generate_script, get_search_terms
 from logstream import log
+from local_visuals import VisualsCancelled, create_illustrations, plan_prompts, render_image_sequence
 from search import search_for_stock_videos
 from tiktokvoice import tts
 from utils import (
@@ -111,8 +112,32 @@ def run_generation_pipeline(
 
     emit(f"[Narration script] {script}", "info")
 
+    visual_mode = data.get("visualMode", os.getenv("VISUAL_MODE", "stock"))
+    caption_style = data.get("captionStyle", "minimal")
+    if caption_style not in {"minimal", "none", "classic"}:
+        raise ValueError("Estilo de subtítulos no válido.")
+    image_paths = []
+    video_paths = []
     local_stock_dir = os.getenv("LOCAL_STOCK_DIR", "").strip()
-    if local_stock_dir:
+    if visual_mode == "illustrated":
+        count = int(data.get("sceneCount", 4))
+        if not 1 <= count <= 8:
+            raise ValueError("Usa entre una y ocho escenas.")
+        prompts = data.get("scenePrompts") or plan_prompts(script, data["videoSubject"], ai_model, count)
+        if not isinstance(prompts, list) or len(prompts) != count or not all(isinstance(p, str) and p.strip() for p in prompts):
+            raise ValueError("El storyboard debe contener una descripción por escena.")
+        try:
+            image_paths = create_illustrations(prompts, is_cancelled, emit)
+        except VisualsCancelled as err:
+            raise PipelineCancelled(str(err)) from err
+    elif visual_mode == "images":
+        directory = Path(os.getenv("LOCAL_IMAGE_DIR", "images")).expanduser().resolve()
+        image_paths = sorted(str(p) for p in directory.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"} and p.is_file())
+        if not image_paths:
+            raise RuntimeError("La carpeta de imágenes está vacía.")
+    elif visual_mode != "stock":
+        raise ValueError("Modo visual no válido.")
+    elif local_stock_dir:
         stock_dir = Path(local_stock_dir).expanduser().resolve()
         video_paths = sorted(str(path) for path in stock_dir.iterdir()
                              if path.is_file() and path.suffix.lower() in {".mp4", ".mov", ".webm"})
@@ -147,27 +172,31 @@ def run_generation_pipeline(
         for audio_clip in paths:
             audio_clip.close()
 
+    subtitles_path = None
     try:
-        subtitles_path = generate_subtitles(
-            audio_path=tts_path,
-            sentences=sentences,
-            audio_clips=paths,
-            voice=voice_prefix,
-        )
+        if caption_style != "none":
+            subtitles_path = generate_subtitles(
+                audio_path=tts_path, sentences=sentences, audio_clips=paths,
+                voice=voice_prefix, max_chars=10 if caption_style == "classic" else 32,
+            )
     except Exception as err:
         emit(f"[-] Error generating subtitles: {err}", "error")
         subtitles_path = None
 
-    if not subtitles_path:
+    if caption_style != "none" and not subtitles_path:
         raise RuntimeError(
             "Could not generate subtitles. Check AssemblyAI key or local subtitle settings."
         )
 
     temp_audio = AudioFileClip(tts_path)
     try:
-        combined_video_path = combine_videos(
-            video_paths, temp_audio.duration, 5, n_threads or 2
-        )
+        if image_paths:
+            try:
+                combined_video_path = render_image_sequence(image_paths, temp_audio.duration, n_threads or 2, is_cancelled)
+            except VisualsCancelled as err:
+                raise PipelineCancelled(str(err)) from err
+        else:
+            combined_video_path = combine_videos(video_paths, temp_audio.duration, 5, n_threads or 2)
     finally:
         temp_audio.close()
 
@@ -179,6 +208,7 @@ def run_generation_pipeline(
             n_threads or 2,
             subtitles_position,
             text_color or "#FFFF00",
+            caption_style=caption_style,
         )
     except Exception as err:
         raise RuntimeError(

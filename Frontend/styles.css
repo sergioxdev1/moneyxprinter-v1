@@ -56,6 +56,7 @@ h1 > span { color: var(--yellow); }
 .step-chip { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; color: var(--yellow); background: #f4ff390c; border: 1px solid #f4ff3925; border-radius: 5px; letter-spacing: 0; }
 h2 { margin: 0; font-size: 23px; font-weight: 700; line-height: 1.35; letter-spacing: -.65px; }
 .subject-group { margin-top: 25px; }
+.visual-mode-field { margin-top: 18px; }
 .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .label { font-size: 12px; font-weight: 600; color: #d5d7e1; }
 .label-hint { font-weight: 400; color: var(--text-3); }
