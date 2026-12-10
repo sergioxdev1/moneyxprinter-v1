@@ -13,11 +13,16 @@ conservando su licencia MIT y atribución.
 - Guion revisado opcional, narrado sin que la IA lo reescriba.
 - Voz en español de México por defecto y otras voces disponibles.
 - Clips locales o búsqueda con la API de Pexels.
+- Dibujos 2D generados con ComfyUI local, sin créditos ni membresía, y movimiento suave por escena.
+- Subtítulos discretos, grandes o video sin texto sobre las imágenes.
 - Subtítulos locales y montaje vertical con MoviePy; música y subida a YouTube opcionales.
 - Cola de trabajos con API Flask, worker, SQLite local o Postgres en Docker.
 - Logo propio: axolote con lentes oscuros, diente de oro y faja de billetes rosados.
 
 ## Ejecutar localmente
+
+Para generar dibujos automáticamente, prepara el motor según [Dibujos locales](docs/local-visuals.md).
+La configuración de abajo conserva la prueba anterior con clips: en la interfaz elige **Clips de video**.
 
 Requisitos: Python 3.11+, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/),
 FFmpeg e ImageMagick en el PATH. El texto se genera localmente; la voz y los clips de Pexels usan servicios externos.
@@ -68,10 +73,12 @@ Para español, se detecta una fuente del sistema con tildes y ñ; puedes indicar
 Con Ollama y los clips preparados:
 
 ```sh
-uv run python scripts/generate_video.py --tema "Mi próximo video" --guion examples/guion-es.txt --salida demo.mp4
+uv run python scripts/generate_video.py --tema "Mi próximo video" --guion examples/guion-es.txt --modo stock --salida demo.mp4
 ```
 
 Guarda el MP4 en `output/demo.mp4`. Sin `--guion`, Ollama genera el texto.
+Con ComfyUI preparado usa `--modo illustrated --escenas 4 --subtitulos minimal`.
+También puedes reutilizar PNG/JPEG/WebP con `LOCAL_IMAGE_DIR` y `--modo images`.
 Ejecuta una generación a la vez: el motor original comparte archivos temporales.
 Revisa guion y metadatos de noticias antes de publicar: los modelos pequeños pueden inventar datos.
 Los clips de demo son ilustraciones, no grabaciones de productos reales.

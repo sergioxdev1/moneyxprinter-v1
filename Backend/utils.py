@@ -142,7 +142,8 @@ def check_env_vars() -> None:
     """
     try:
         # Current TikTok TTS calls do not use a session cookie.
-        required_vars = [] if os.getenv("LOCAL_STOCK_DIR", "").strip() else ["PEXELS_API_KEY"]
+        local_visuals = os.getenv("VISUAL_MODE", "stock") in {"illustrated", "images"}
+        required_vars = [] if local_visuals or os.getenv("LOCAL_STOCK_DIR", "").strip() else ["PEXELS_API_KEY"]
         missing_vars = []
         for var in required_vars:
             value = os.getenv(var)

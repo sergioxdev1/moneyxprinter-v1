@@ -31,6 +31,13 @@ Follow it before making changes.
 
 ## 3) Environment and Setup Commands
 
+- Local illustrations: `VISUAL_MODE=illustrated`, `COMFYUI_BASE_URL` on loopback only.
+- `scripts/start_local_visuals.ps1` starts a separately installed ComfyUI engine.
+- API options: `visualMode` (illustrated/images/stock), `sceneCount` (1–8),
+  `scenePrompts` (optional reviewed prompts), `captionStyle` (minimal/none/classic).
+- Do not imply fully offline operation: the current TikTok voice still uses internet.
+- Do not use cloud/API nodes, spend credits, or interrupt another ComfyUI workflow.
+
 - Chat test: `LOCAL_STOCK_DIR` selects local MP4/MOV/WebM clips, bypassing Pexels.
 - Optional API `scriptText` supplies a reviewed narration; otherwise use Ollama.
 - Optional `RENDER_PRESET` controls test rendering; the default is `medium`.

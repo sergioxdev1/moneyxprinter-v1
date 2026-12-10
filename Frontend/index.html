@@ -27,7 +27,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="spark">✳</span> DE LA IDEA A LA PANTALLA</p>
           <h1 id="heroTitle">Haz que tu próxima<br />idea <span>se vea.</span></h1>
-          <p class="hero-description">Dale forma a lo que tienes en mente. Crea videos con guion, voz y subtítulos desde un solo lugar.</p>
+          <p class="hero-description">Cuenta tu idea con dibujos, voz y escenas en movimiento. Genera las ilustraciones en tu equipo, sin membresía.</p>
           <div class="feature-tags"><span>Guion</span><span>Voz</span><span>Montaje</span><span>Tu estilo</span></div>
         </div>
         <div class="mascot-stage">
@@ -46,11 +46,20 @@
             <p class="field-hint">Enter para generar · Shift + Enter para una nueva línea</p>
           </div>
 
+          <div class="form-group visual-mode-field">
+            <label for="visualMode" class="label">Imágenes del video</label>
+            <select id="visualMode" class="form-select"><option value="illustrated">Dibujos 2D · ComfyUI local</option><option value="stock">Clips de video</option></select>
+            <p class="field-hint">Para los dibujos, abre el motor local de ComfyUI antes de generar. No consume créditos de servicios externos.</p>
+          </div>
           <button type="button" id="advancedOptionsToggle" class="advanced-toggle" aria-expanded="false" aria-controls="advancedOptions">
             <span class="settings-mark" aria-hidden="true">✦</span><span>Personalizar video</span><span class="chevron" aria-hidden="true">⌄</span>
           </button>
           <div id="advancedOptions" class="advanced-panel">
             <div class="advanced-content">
+              <div class="form-grid">
+                <div class="form-group"><label for="sceneCount" class="label">Escenas ilustradas</label><input id="sceneCount" class="form-input" type="number" min="1" max="8" value="4" /></div>
+                <div class="form-group"><label for="captionStyle" class="label">Texto sobre el video</label><select id="captionStyle" class="form-select"><option value="minimal">Subtítulos discretos</option><option value="none">Sin texto</option><option value="classic">Subtítulos grandes</option></select></div>
+              </div>
               <div class="form-grid">
                 <div class="form-group"><label for="aiModel" class="label">Modelo de Ollama</label><select id="aiModel" name="aiModel" class="form-select"><option value="">Cargando modelos...</option></select></div>
                 <div class="form-group"><label for="voice" class="label">Voz</label><select id="voice" name="voice" class="form-select">
@@ -173,6 +182,6 @@
     <footer class="footer"><p>Money X Printer <span>·</span> Creado para hacer ideas visibles.</p><p>Basado en <a href="https://github.com/FujiwaraChoki/MoneyPrinter" target="_blank" rel="noopener noreferrer">MoneyPrinter de FujiwaraChoki</a>.</p></footer>
   </div>
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-  <script src="app.js?v=money-x-printer-v1"></script>
+  <script src="app.js?v=illustrated-scenes-v2"></script>
 </body>
 </html>

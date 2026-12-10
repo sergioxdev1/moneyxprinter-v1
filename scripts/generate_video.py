@@ -19,8 +19,13 @@ def main() -> None:
     parser.add_argument("--tema", required=True)
     parser.add_argument("--guion", type=Path, help="Guion revisado UTF-8; sin él se usa Ollama")
     parser.add_argument("--salida", default="video.mp4", help="Nombre del MP4 dentro de output/")
+    parser.add_argument("--modo", choices=["illustrated", "images", "stock"], default="illustrated")
+    parser.add_argument("--escenas", type=int, choices=range(1, 9), default=4)
+    parser.add_argument("--subtitulos", choices=["minimal", "none", "classic"], default="minimal")
+    parser.add_argument("--storyboard", type=Path, help="JSON opcional con una lista prompts")
     args = parser.parse_args()
     narration_path = args.guion.resolve() if args.guion else None
+    storyboard_path = args.storyboard.resolve() if args.storyboard else None
     output_dir = REPO / "output"
     destination = (output_dir / args.salida).resolve()
     if destination.parent != output_dir.resolve() or destination.suffix.lower() != ".mp4":
@@ -63,6 +68,7 @@ def main() -> None:
         os.chdir(REPO)
         from pipeline import run_generation_pipeline
         from utils import SUBTITLES_DIR, TEMP_DIR, check_env_vars
+        os.environ["VISUAL_MODE"] = args.modo
         check_env_vars()
         output_dir.mkdir(exist_ok=True)
         TEMP_DIR.mkdir(exist_ok=True)
@@ -72,7 +78,11 @@ def main() -> None:
             "paragraphNumber": 1, "threads": 4, "subtitlesPosition": "center,bottom",
             "color": "#F4FF39", "customPrompt": "Escribe un guion breve en español neutro, en un único párrafo, sin títulos.",
             "useMusic": False, "automateYoutubeUpload": False,
+            "visualMode": args.modo, "sceneCount": args.escenas, "captionStyle": args.subtitulos,
         }
+        if storyboard_path:
+            import json
+            payload["scenePrompts"] = json.loads(storyboard_path.read_text(encoding="utf-8"))["prompts"]
         if narration_path:
             payload["scriptText"] = narration_path.read_text(encoding="utf-8-sig").strip()
             if not payload["scriptText"]:

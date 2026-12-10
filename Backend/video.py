@@ -116,7 +116,8 @@ def __generate_subtitles_locally(
 
 
 def generate_subtitles(
-    audio_path: str, sentences: List[str], audio_clips: List[AudioFileClip], voice: str
+    audio_path: str, sentences: List[str], audio_clips: List[AudioFileClip], voice: str,
+    max_chars: int = 32,
 ) -> str:
     """
     Generates subtitles from a given audio file and returns the path to the subtitles.
@@ -152,7 +153,7 @@ def generate_subtitles(
         file.write(subtitles)
 
     # Equalize subtitles
-    equalize_subtitles(str(subtitles_path))
+    equalize_subtitles(str(subtitles_path), max_chars=max_chars)
 
     log("[+] Subtitles generated.", "success")
 
@@ -268,10 +269,11 @@ def combine_videos(
 def generate_video(
     combined_video_path: str,
     tts_path: str,
-    subtitles_path: str,
+    subtitles_path: str | None,
     threads: int,
     subtitles_position: str,
     text_color: str,
+    caption_style: str = "minimal",
 ) -> str:
     """
     This function creates the final video, with subtitles and audio.
@@ -291,10 +293,10 @@ def generate_video(
     generator = lambda txt: TextClip(
         font=font_path,
         text=txt,
-        font_size=100,
+        font_size=64 if caption_style == "minimal" else 100,
         color=text_color,
         stroke_color="black",
-        stroke_width=5,
+        stroke_width=3 if caption_style == "minimal" else 5,
     )
 
     # Split the subtitles position into horizontal and vertical
@@ -303,23 +305,25 @@ def generate_video(
     )
 
     # Burn the subtitles into the video
-    subtitles = SubtitlesClip(subtitles_path, make_textclip=generator)
+    subtitles = SubtitlesClip(subtitles_path, make_textclip=generator, encoding="utf-8") if subtitles_path and caption_style != "none" else None
     subtitle_vertical_position = vertical_subtitles_position
     if vertical_subtitles_position == "top":
         subtitle_vertical_position = 80
 
     base_video = VideoFileClip(str(combined_video_path))
+    if caption_style == "minimal" and vertical_subtitles_position == "bottom":
+        subtitle_vertical_position = base_video.h - 220
     audio = AudioFileClip(tts_path)
     target_duration = min(base_video.duration, audio.duration)
 
-    result = CompositeVideoClip(
-        [
-            base_video.subclipped(0, target_duration),
+    layers = [base_video.subclipped(0, target_duration)]
+    if subtitles:
+        layers.append(
             subtitles.with_position(
                 (horizontal_subtitles_position, subtitle_vertical_position)
-            ).with_duration(target_duration),
-        ]
-    )
+            ).with_duration(target_duration)
+        )
+    result = CompositeVideoClip(layers)
 
     # Clamp audio/video to exactly the same duration to avoid end-frame overreads.
     result = result.with_audio(audio.subclipped(0, target_duration)).with_duration(
@@ -338,7 +342,8 @@ def generate_video(
         )
     finally:
         result.close()
-        subtitles.close()
+        if subtitles:
+            subtitles.close()
         audio.close()
         base_video.close()
 
